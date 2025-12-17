@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coca-Cola | Refresh the World</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&family=Playfair+Display:ital,wght@1,400;1,700;1,900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+
+<body class="dark-theme">
+    <div id="canvas-container"></div>
+    <div class="loader">
+        <div class="loader-text">COCA-COLA</div>
+    </div>
+
+    <header>
+        <a href="index.html" class="logo">The Coca-Cola Company</a>
+        <button class="mobile-toggle"><i class="fas fa-bars"></i></button>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html" style="color: var(--coke-red)">Home</a></li>
+                <li><a href="news.html">News</a></li>
+                <li><a href="brands.html">Brands</a></li>
+                <li><a href="investors.html">Investors</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="sponsorship.html" class="sponsor-nav-btn">Sponsorship</a></li>
+            </ul>
+        </nav>
+        <div class="nav-icons"><i class="fas fa-search"></i><i class="fas fa-globe"></i></div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <span class="category-tag">Experience Real Magic</span>
+                <h1>Taste the<br><span class="red-text">Feeling.</span></h1>
+                <p>Bringing the world together, one refreshing sip at a time. The unmistakable flavor you love, now in
+                    3D.</p>
+                <div class="hero-btns">
+                    <a href="shop.html" class="btn-explore">Shop Now</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-container">
+            <div class="section-title">
+                <h2>The Freshest News</h2>
+                <a href="news.html" class="view-all">View All News <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="news-grid">
+                <a href="news.html" class="news-card reveal">
+                    <div class="card-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1629203851022-39c6f2c79835?auto=format&fit=crop&q=80&w=1200')">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta"><span>Innovation</span><span class="card-time">4 min read</span></div>
+                        <h3>Star Wars: Galaxy Refreshed</h3>
+                        <p>Our latest limited edition cans featuring AR experiences that bring the Force to your hand.
+                        </p>
+                    </div>
+                </a>
+                <a href="news.html" class="news-card reveal">
+                    <div class="card-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1625772299848-391b6a87d7b3?auto=format&fit=crop&q=80&w=1200')">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta"><span>Sustainability</span><span class="card-time">3 min read</span>
+                        </div>
+                        <h3>Sprite: Clearer Is Greener</h3>
+                        <p>Switching from green to clear bottles for easier recycling and a better planet.</p>
+                    </div>
+                </a>
+                <a href="news.html" class="news-card reveal">
+                    <div class="card-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1624517452488-04869289c4ca?auto=format&fit=crop&q=80&w=1200')">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta"><span>Community</span><span class="card-time">5 min read</span></div>
+                        <h3>Fanta: Colorful Creations</h3>
+                        <p>Partnering with artists to celebrate the vibrant flavors and diverse communities we serve.
+                        </p>
+                    </div>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-top">
+            <div class="footer-col">
+                <div class="footer-logo">The Coca-Cola Company</div>
+                <div class="social-links"><i class="fab fa-facebook-f"></i><i class="fab fa-twitter"></i><i
+                        class="fab fa-instagram"></i></div>
+            </div>
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="news.html">News</a></li>
+                    <li><a href="investors.html">Investors</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Sponsorship</h4>
+                <ul>
+                    <li><a href="sponsorship.html">Apply Now</a></li>
+                    <li><a href="#">Guidelines</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 The Coca-Cola Company. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

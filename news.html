@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Freshest News | Coca-Cola</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&family=Playfair+Display:ital,wght@1,400;1,700;1,900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="dark-theme">
+    <header>
+        <a href="index.html" class="logo">The Coca-Cola Company</a>
+        <button class="mobile-toggle"><i class="fas fa-bars"></i></button>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="news.html" style="color: var(--coke-red)">News</a></li>
+                <li><a href="brands.html">Brands</a></li>
+                <li><a href="investors.html">Investors</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="sponsorship.html" class="sponsor-nav-btn">Sponsorship</a></li>
+            </ul>
+        </nav>
+        <div class="nav-icons"><i class="fas fa-search"></i><i class="fas fa-globe"></i></div>
+    </header>
+
+    <main>
+        <section class="subpage-hero">
+            <span class="category-tag" style="color: var(--coke-red); font-weight: 800; letter-spacing: 2px;">LATEST
+                UPDATES</span>
+            <h1>The Freshest News</h1>
+            <p style="margin: 0 auto; max-width: 600px; color: #666;">Stay informed about our latest innovations,
+                sustainability efforts, and global events.</p>
+        </section>
+
+        <section class="section-container">
+            <div class="news-grid">
+                <!-- Card 1 -->
+                <a href="#" class="news-card">
+                    <div class="card-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1554866585-cd94860890b7?auto=format&fit=crop&q=80&w=1200')">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta"><span>Media Center</span><span class="card-time">4 min read</span></div>
+                        <h3>A flavor twist you can't resist</h3>
+                        <p>Introducing the new Coca-Cola Orange Cream. A nostalgic trip with a modern refreshing twist.
+                        </p>
+                    </div>
+                </a>
+
+                <!-- Card 2 -->
+                <a href="#" class="news-card">
+                    <div class="card-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1625772299848-391b6a87d7b3?auto=format&fit=crop&q=80&w=1200')">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta"><span>Sustainability</span><span class="card-time">7 min read</span>
+                        </div>
+                        <h3>Simply Brings a Juicy Pop to Booming Prebiotic Soda Category</h3>
+                        <p>Innovation meets health as Simply launches its first functional beverage line.</p>
+                    </div>
+                </a>
+
+                <!-- Card 3 -->
+                <a href="#" class="news-card">
+                    <div class="card-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1543258103-a62bdc069871?auto=format&fit=crop&q=80&w=1200')">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta"><span>Company</span><span class="card-time">12 min read</span></div>
+                        <h3>Coca-Cola Reports Second Quarter 2024 Results</h3>
+                        <p>Our commitment to growth remains strong with solid quarterly performance across all regions.
+                        </p>
+                    </div>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-top">
+            <div class="footer-col">
+                <div class="footer-logo">The Coca-Cola Company</div>
+            </div>
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <p>Get the freshest news in your inbox.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 The Coca-Cola Company. All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script>
+        document.querySelector('.mobile-toggle').addEventListener('click', () => {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+    </script>
+</body>
+
+</html>

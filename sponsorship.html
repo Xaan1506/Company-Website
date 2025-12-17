@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sponsorship Application | Coca-Cola</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&family=Playfair+Display:ital,wght@1,400;1,700;1,900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="dark-theme">
+    <header>
+        <a href="index.html" class="logo">The Coca-Cola Company</a>
+        <button class="mobile-toggle"><i class="fas fa-bars"></i></button>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="news.html">News</a></li>
+                <li><a href="brands.html">Brands</a></li>
+                <li><a href="investors.html">Investors</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="sponsorship.html" class="sponsor-nav-btn"
+                        style="color: var(--coke-red); border-color: var(--coke-red)">Sponsorship</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="subpage-hero">
+            <span class="category-tag" style="color: var(--coke-red); font-weight: 800; letter-spacing: 2px;">COMMUNITY
+                REACH</span>
+            <h1>Sponsorship Application</h1>
+            <p>Tell us how we can help refresh your event or organization.</p>
+        </section>
+
+        <section class="section-container">
+            <div class="sponsorship-grid">
+                <div class="sponsorship-info">
+                    <h3>Empowering the Next Generation</h3>
+                    <p>Coca-Cola supports over 5,000 college organizations annually. Whether it's a marathon, a
+                        hackathon, or a cultural festival, we're here to provide the refreshment.</p>
+                    <ul class="benefit-list">
+                        <li><i class="fas fa-check-circle"></i> Exclusive Beverage Partnership</li>
+                        <li><i class="fas fa-check-circle"></i> Branding Support</li>
+                        <li><i class="fas fa-check-circle"></i> Community Outreach Credits</li>
+                    </ul>
+                </div>
+
+                <div class="sponsorship-form-container reveal active">
+                    <form id="sponsor-form" onsubmit="handleSponsorship(event)">
+                        <div class="input-row">
+                            <div class="form-group">
+                                <label>Your Name</label>
+                                <input type="text" id="sponsor-name" placeholder="Full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Organization/College</label>
+                                <input type="text" id="sponsor-org" placeholder="College name" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" id="sponsor-email" placeholder="email@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Event Details</label>
+                            <textarea id="sponsor-msg" rows="5" placeholder="Describe your event..."
+                                required></textarea>
+                        </div>
+                        <button type="submit" class="btn-explore red-bg" style="width: 100%;">Submit
+                            Application</button>
+                        <p id="sponsor-status-msg" style="margin-top: 1.5rem; text-align: center; font-weight: 700;">
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer style="margin-top: 10rem;">
+        <div class="footer-bottom">
+            <p>&copy; 2024 The Coca-Cola Company. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelector('.mobile-toggle').addEventListener('click', () => {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        async function handleSponsorship(e) {
+            e.preventDefault();
+            const formData = {
+                name: document.getElementById('sponsor-name').value,
+                org: document.getElementById('sponsor-org').value,
+                email: document.getElementById('sponsor-email').value,
+                message: document.getElementById('sponsor-msg').value
+            };
+            const statusMsg = document.getElementById('sponsor-status-msg');
+
+            try {
+                const response = await fetch('http://localhost:3000/api/sponsorship', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+
+                if (response.ok) {
+                    statusMsg.innerText = "Application Submitted! We'll be in touch.";
+                    statusMsg.style.color = "#00ff00";
+                    e.target.reset();
+                } else {
+                    statusMsg.innerText = "Submission failed. Please check the backend.";
+                    statusMsg.style.color = "#ff4444";
+                }
+            } catch (err) {
+                statusMsg.innerText = "Connection Error. Is the backend running?";
+                statusMsg.style.color = "#ff4444";
+            }
+        }
+    </script>
+</body>
+
+</html>

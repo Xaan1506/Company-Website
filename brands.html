@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brands | The Coca-Cola Company</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&family=Playfair+Display:ital,wght@1,400;1,700;1,900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="dark-theme">
+    <header>
+        <a href="index.html" class="logo">The Coca-Cola Company</a>
+        <button class="mobile-toggle"><i class="fas fa-bars"></i></button>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="news.html">News</a></li>
+                <li><a href="brands.html" style="color: var(--coke-red)">Brands</a></li>
+                <li><a href="investors.html">Investors</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="sponsorship.html" class="sponsor-nav-btn">Sponsorship</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="subpage-hero">
+            <h1>Our Brands</h1>
+            <p>We are a total beverage company, offering over 200 brands in more than 200 countries and territories.</p>
+        </section>
+
+        <section class="section-container">
+            <div class="brands-grid">
+                <!-- Coca-Cola -->
+                <a href="shop.html" class="brand-card coke">
+                    <img src="https://images.unsplash.com/photo-1554866585-cd94860890b7?auto=format&fit=crop&q=80&w=1200"
+                        alt="Coca-Cola" class="brand-img-bg">
+                    <div class="brand-overlay">
+                        <h3>Coca-Cola</h3>
+                        <p>The world's most popular sparkling beverage, refreshing the world since 1886.</p>
+                    </div>
+                </a>
+                <!-- Sprite -->
+                <div class="brand-card sprite">
+                    <img src="https://images.unsplash.com/photo-1625772299848-391b6a87d7b3?auto=format&fit=crop&q=80&w=1200"
+                        alt="Sprite" class="brand-img-bg">
+                    <div class="brand-overlay">
+                        <h3>Sprite</h3>
+                        <p>The leading lemon-lime sparkling beverage with a crisp, clean, refreshing taste.</p>
+                    </div>
+                </div>
+                <!-- Fanta -->
+                <div class="brand-card fanta">
+                    <img src="https://images.unsplash.com/photo-1624517452488-04869289c4ca?auto=format&fit=crop&q=80&w=1200"
+                        alt="Fanta" class="brand-img-bg">
+                    <div class="brand-overlay">
+                        <h3>Fanta</h3>
+                        <p>Bright, bubbly and instantly refreshing, Fanta is made with 100% natural flavors.</p>
+                    </div>
+                </div>
+                <!-- Dasani -->
+                <div class="brand-card water">
+                    <img src="https://images.unsplash.com/photo-1560023907-5f339617ea30?auto=format&fit=crop&q=80&w=1200"
+                        alt="Dasani" class="brand-img-bg">
+                    <div class="brand-overlay">
+                        <h3>Dasani</h3>
+                        <p>Pure, crisp water enhanced with minerals for a distinctively fresh, clean taste.</p>
+                    </div>
+                </div>
+                <!-- Smartwater -->
+                <div class="brand-card water">
+                    <img src="https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&q=80&w=1200"
+                        alt="Smartwater" class="brand-img-bg">
+                    <div class="brand-overlay">
+                        <h3>Smartwater</h3>
+                        <p>Vapor-distilled water with electrolytes added for a pure, crisp taste.</p>
+                    </div>
+                </div>
+                <!-- Honest Tea -->
+                <div class="brand-card coke">
+                    <img src="https://images.unsplash.com/photo-1544467328-944513b15598?auto=format&fit=crop&q=80&w=1200"
+                        alt="Honest Tea" class="brand-img-bg">
+                    <div class="brand-overlay">
+                        <h3>Honest Tea</h3>
+                        <p>Organic, bottled tea that is just a tad sweet. Real. Honest. Refreshing.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-bottom">
+            <p>&copy; 2024 The Coca-Cola Company. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelector('.mobile-toggle').addEventListener('click', () => {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // Dynamic Background Theming
+        const brandCards = document.querySelectorAll('.brand-card');
+        const body = document.body;
+
+        brandCards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                const brandClass = card.classList.contains('coke') ? 'theme-coke' :
+                    card.classList.contains('sprite') ? 'theme-sprite' :
+                        card.classList.contains('fanta') ? 'theme-fanta' :
+                            card.classList.contains('water') ? 'theme-water' : '';
+
+                if (brandClass) body.classList.add(brandClass);
+            });
+
+            card.addEventListener('mouseleave', () => {
+                body.classList.remove('theme-coke', 'theme-sprite', 'theme-fanta', 'theme-water');
+            });
+        });
+    </script>
+</body>
+
+</html>

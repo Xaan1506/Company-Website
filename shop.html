@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coca-Cola Original Taste | Brands</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&family=Playfair+Display:ital,wght@1,400;1,700;1,900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+
+<body class="dark-theme">
+    <div id="canvas-container"></div>
+    <header>
+        <a href="index.html" class="logo">The Coca-Cola Company</a>
+        <button class="mobile-toggle"><i class="fas fa-bars"></i></button>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="news.html">News</a></li>
+                <li><a href="brands.html">Brands</a></li>
+                <li><a href="investors.html">Investors</a></li>
+                <li><a href="shop.html" style="color: var(--coke-red)">Shop</a></li>
+                <li><a href="sponsorship.html" class="sponsor-nav-btn">Sponsorship</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="subpage-hero" style="text-align: left; padding-bottom: 2rem;">
+            <div style="max-width: 800px;">
+                <span class="category-tag">ORIGINAL TASTE</span>
+                <h1 style="font-size: 5rem;">Coca-Cola</h1>
+                <p style="font-size: 1.5rem; color: var(--text-white); margin-top: 1rem;">The iconic sparkling beverage
+                    that has been refreshing the world since 1886.</p>
+            </div>
+        </section>
+
+        <section class="section-container"
+            style="display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;">
+            <div class="product-info reveal active">
+                <h2 style="font-size: 2.5rem; margin-bottom: 2rem;">Great Taste. <br><span class="red-text">Real
+                        Magic.</span></h2>
+                <p style="line-height: 1.8; color: var(--text-grey); margin-bottom: 2rem;">Everything about Coca-Cola is
+                    unique; from its iconic silhouette to its crisp, refreshing taste. It's the drink that brings people
+                    together and makes every moment special.</p>
+
+                <div
+                    style="background: rgba(255,255,255,0.05); padding: 2rem; border-radius: 20px; border: 1px solid var(--border);">
+                    <h4 style="margin-bottom: 1.5rem; font-size: 1.2rem;">Nutritional Information</h4>
+                    <div
+                        style="display: flex; justify-content: space-between; margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.5rem;">
+                        <span>Calories</span> <span style="font-weight: 800;">140</span>
+                    </div>
+                    <div
+                        style="display: flex; justify-content: space-between; margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.5rem;">
+                        <span>Total Fat</span> <span style="font-weight: 800;">0g</span>
+                    </div>
+                    <div
+                        style="display: flex; justify-content: space-between; margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.5rem;">
+                        <span>Sodium</span> <span style="font-weight: 800;">45mg</span>
+                    </div>
+                    <div
+                        style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.5rem;">
+                        <span>Total Sugars</span> <span style="font-weight: 800;">39g</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-details reveal active">
+                <h3 style="margin-bottom: 2rem; font-size: 1.8rem;">Ingredients</h3>
+                <p style="color: var(--text-grey); line-height: 1.8; font-size: 1.1rem; margin-bottom: 3rem;">Carbonated
+                    Water, High Fructose Corn Syrup, Caramel Color, Phosphoric Acid, Natural Flavors, Caffeine.</p>
+
+                <div class="purchase-options">
+                    <span class="format-label">Choose Your Format</span>
+                    <div class="format-selectors">
+                        <button class="format-btn active">12oz Can</button>
+                        <button class="format-btn">20oz Bottle</button>
+                        <button class="format-btn">2L Bottle</button>
+                        <button class="format-btn">Multipack</button>
+                    </div>
+                    <div class="buy-now-row">
+                        <div class="price-tag" id="product-price">$1.99</div>
+                        <button class="btn-explore red-bg" id="buy-now-trigger">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="brand-heritage" style="margin-top: 5rem;">
+                    <h3 style="margin-bottom: 1.5rem;">Our Heritage</h3>
+                    <p style="color: var(--text-grey); line-height: 1.8;">On May 8, 1886, Dr. John Pemberton served the
+                        world’s first Coca‑Cola at Jacobs' Pharmacy in Atlanta, Ga. From that one iconic drink, we’ve
+                        evolved into a total beverage company.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-container" style="text-align: center;">
+            <h2 style="font-size: 3rem; margin-bottom: 4rem;">The Full Portfolio</h2>
+            <div class="news-grid" style="grid-template-columns: repeat(3, 1fr);">
+                <!-- Coke Zero -->
+                <div class="news-card product-selector" data-name="Coca-Cola Zero Sugar" data-price="$2.49"
+                    data-img="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&q=80&w=1200">
+                    <div class="card-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&q=80&w=1200')">
+                    </div>
+                    <div class="card-content">
+                        <h3>Coca-Cola Zero Sugar</h3>
+                        <p>Real Coca-Cola Taste, Zero Calories.</p>
+                    </div>
+                </div>
+                <!-- Sprite -->
+                <div class="news-card product-selector" data-name="Sprite" data-price="$1.99"
+                    data-img="https://images.unsplash.com/photo-1625772299848-391b6a87d7b3?auto=format&fit=crop&q=80&w=1200">
+                    <div class="card-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1625772299848-391b6a87d7b3?auto=format&fit=crop&q=80&w=1200')">
+                    </div>
+                    <div class="card-content">
+                        <h3>Sprite</h3>
+                        <p>Crisp, Clean, Refreshing.</p>
+                    </div>
+                </div>
+                <!-- Fanta -->
+                <div class="news-card product-selector" data-name="Fanta Orange" data-price="$1.99"
+                    data-img="https://images.unsplash.com/photo-1624517452488-04869289c4ca?auto=format&fit=crop&q=80&w=1200">
+                    <div class="card-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1624517452488-04869289c4ca?auto=format&fit=crop&q=80&w=1200')">
+                    </div>
+                    <div class="card-content">
+                        <h3>Fanta Orange</h3>
+                        <p>Bold, Fruity, and Fun.</p>
+                    </div>
+                </div>
+                <!-- Dasani -->
+                <div class="news-card product-selector" data-name="Dasani" data-price="$1.49"
+                    data-img="https://images.unsplash.com/photo-1560023907-5f339617ea30?auto=format&fit=crop&q=80&w=1200">
+                    <div class="card-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1560023907-5f339617ea30?auto=format&fit=crop&q=80&w=1200')">
+                    </div>
+                    <div class="card-content">
+                        <h3>Dasani</h3>
+                        <p>Pure, Refreshing Water.</p>
+                    </div>
+                </div>
+                <!-- Smartwater -->
+                <div class="news-card product-selector" data-name="Smartwater" data-price="$2.99"
+                    data-img="https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&q=80&w=1200">
+                    <div class="card-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&q=80&w=1200')">
+                    </div>
+                    <div class="card-content">
+                        <h3>Smartwater</h3>
+                        <p>Hydration for the Mind.</p>
+                    </div>
+                </div>
+                <!-- Honest Tea -->
+                <div class="news-card product-selector" data-name="Honest Tea" data-price="$3.49"
+                    data-img="https://images.unsplash.com/photo-1544467328-944513b15598?auto=format&fit=crop&q=80&w=1200">
+                    <div class="card-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1544467328-944513b15598?auto=format&fit=crop&q=80&w=1200')">
+                    </div>
+                    <div class="card-content">
+                        <h3>Honest Tea</h3>
+                        <p>Just a Tad Sweet.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Payment Gateway Modal -->
+    <div class="checkout-modal" id="checkout-modal">
+        <div class="checkout-content">
+            <i class="fas fa-times close-modal" id="close-modal"></i>
+
+            <div class="checkout-visual">
+                <img id="checkout-product-img"
+                    src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&q=80&w=800"
+                    alt="Product Image">
+            </div>
+
+            <div class="checkout-details">
+                <div class="checkout-header">
+                    <h2 style="font-size: 2rem; margin-bottom: 0.5rem;">Secure Checkout</h2>
+                    <p style="color: var(--text-grey);">Complete your purchase for <span id="checkout-product-name"
+                            style="color: var(--text-white); font-weight: 800;">Coca-Cola</span></p>
+                </div>
+                <form class="payment-form"
+                    onsubmit="event.preventDefault(); alert('Real Magic Purchase Complete!'); location.reload();">
+                    <div class="form-group">
+                        <label>Cardholder Name</label>
+                        <input type="text" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Card Number</label>
+                        <input type="text" placeholder="**** **** **** ****" required>
+                    </div>
+                    <div class="input-row">
+                        <div class="form-group">
+                            <label>Expiry</label>
+                            <input type="text" placeholder="MM/YY" required>
+                        </div>
+                        <div class="form-group">
+                            <label>CVV</label>
+                            <input type="password" placeholder="***" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-explore red-bg payment-btn">Pay <span
+                            id="checkout-price">$1.99</span></button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer style="margin-top: 10rem;">
+        <div class="footer-bottom">
+            <p>&copy; 2024 The Coca-Cola Company. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Modal Logic
+        const buyTrigger = document.getElementById('buy-now-trigger');
+        const modal = document.getElementById('checkout-modal');
+        const closeModal = document.getElementById('close-modal');
+        const productNameEl = document.getElementById('checkout-product-name');
+        const productPriceEl = document.getElementById('checkout-price');
+        const modalImg = document.getElementById('checkout-product-img');
+        const heroName = document.querySelector('.subpage-hero h1');
+        const currentPrice = document.getElementById('product-price');
+
+        // Initial image mapping
+        let selectedProductImg = 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&q=80&w=800';
+
+        buyTrigger.addEventListener('click', () => {
+            productNameEl.innerText = heroName.innerText;
+            productPriceEl.innerText = currentPrice.innerText;
+            modalImg.src = selectedProductImg;
+            modal.style.display = 'flex';
+            setTimeout(() => modal.classList.add('active'), 10);
+        });
+
+        closeModal.addEventListener('click', () => {
+            modal.classList.remove('active');
+            setTimeout(() => modal.style.display = 'none', 500);
+        });
+
+        // Product Selector Logic
+        const selectors = document.querySelectorAll('.product-selector');
+        const heroTitle = document.querySelector('.subpage-hero h1');
+        const heroSection = document.querySelector('.subpage-hero');
+        const categoryTag = document.querySelector('.category-tag');
+
+        selectors.forEach(card => {
+            card.addEventListener('click', () => {
+                const name = card.getAttribute('data-name');
+                const price = card.getAttribute('data-price');
+                const img = card.getAttribute('data-img');
+
+                // Update UI
+                heroName.innerText = name;
+                currentPrice.innerText = price;
+                selectedProductImg = img;
+                categoryTag.innerText = name === 'Coca-Cola Zero Sugar' ? 'ZERO SUGAR' :
+                    name === 'Sprite' ? 'LEMON LIME' :
+                        name === 'Fanta Orange' ? 'FRUITY BURST' : 'HYDRATION';
+
+                // Visual feedback - scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+
+        document.querySelector('.mobile-toggle').addEventListener('click', () => {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+    </script>
+</body>
+
+</html>
